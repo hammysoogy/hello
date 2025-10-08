@@ -1,7 +1,7 @@
 import os
 import discord
-from discord import app_commands
 from discord.ext import commands
+from discord import app_commands
 
 # Load your token from environment variable
 TOKEN = os.getenv("DISCORD_TOKEN")
@@ -18,7 +18,7 @@ async def on_ready():
         synced = await bot.tree.sync()  # Sync slash commands
         print(f"📘 Synced {len(synced)} command(s)")
     except Exception as e:
-        print(e)
+        print(f"❌ Sync failed: {e}")
 
 # Slash command /hello
 @bot.tree.command(name="hello", description="Say hello!")
@@ -26,4 +26,7 @@ async def hello(interaction: discord.Interaction):
     await interaction.response.send_message(f"👋 Hello, {interaction.user.name}!")
 
 # Run bot
-bot.run(TOKEN)
+if TOKEN is None:
+    print("⚠️ ERROR: DISCORD_TOKEN environment variable not set.")
+else:
+    bot.run(TOKEN)
